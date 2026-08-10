@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Whole Heart & Birthday Wish </title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #2a081f, #4d1033, #8a2455, #d65b86);
+            background-size: 300% 300%;
+            animation: gradientBG 12s ease infinite;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 460px;
+            width: 100%;
+            background: rgba(255, 230, 240, 0.18);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 32px;
+            padding: 35px 24px;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .cute-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 182, 193, 0.32);
+            border: 1.5px solid rgba(255, 255, 255, 0.65);
+            color: #fff0f5;
+            padding: 7px 20px;
+            border-radius: 25px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.2);
+        }
+
+        h1 {
+            font-family: 'Fredoka', cursive;
+            font-size: 2.15rem;
+            margin-bottom: 14px;
+            color: #fff0f5;
+            text-shadow: 0 2px 12px rgba(255, 105, 180, 0.5);
+        }
+
+        .letter-card {
+            background: rgba(25, 5, 18, 0.45);
+            border-left: 5px solid #ff7597;
+            border-radius: 18px;
+            padding: 22px;
+            text-align: left;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: #fff0f3;
+            margin-bottom: 26px;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            position: relative;
+            min-height: 120px;
+        }
+
+        button {
+            padding: 16px 22px;
+            border: none;
+            border-radius: 22px;
+            font-size: 1.08rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Fredoka', cursive;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #ff6584, #ff8dae);
+            color: white;
+            box-shadow: 0 6px 22px rgba(255, 101, 132, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px rgba(255, 101, 132, 0.8);
+        }
+
+        .btn-no {
+            background: rgba(255, 255, 255, 0.22);
+            color: #fff0f5;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            margin-top: 14px;
+            width: 100%;
+            box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-wa:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px rgba(37, 211, 102, 0.8);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .progress-bar-wrap {
+            background: rgba(255, 255, 255, 0.2);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #ff6584, #ffb3c1);
+            transition: width 0.4s ease;
+        }
+
+        .promise-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .promise-card {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px dashed rgba(255, 182, 193, 0.75);
+            padding: 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 0.98rem;
+            text-align: left;
+            line-height: 1.65;
+            color: #ffffff;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .promise-card:hover {
+            background: rgba(255, 117, 150, 0.38);
+            transform: translateY(-3px);
+            border-style: solid;
+        }
+
+        .promise-card.unwrapped {
+            background: rgba(255, 101, 132, 0.48);
+            border: 2px solid #ffffff;
+            box-shadow: 0 8px 22px rgba(255, 105, 180, 0.4);
+        }
+
+        .final-banner {
+            margin-top: 22px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.28);
+            border-radius: 22px;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+            animation: fadeIn 0.6s ease;
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #fff0f5;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 26px;
+            animation: floatUp 5s linear infinite;
+            opacity: 0.85;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.6); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        .sparkle-icon {
+            display: inline-block;
+            animation: pulseCute 1.5s infinite alternate;
+        }
+
+        @keyframes pulseCute {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.22) rotate(6deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SCREEN 1: HEARTFELT DEEP ROMANTIC PROPOSAL -->
+    <div class="container" id="screen1">
+        <div class="cute-badge">
+            <span class="sparkle-icon"></span> On My Birthday | My Heart Belongs To You
+        </div>
+        <h1>You Are My Entire World </h1>
+        
+        <div class="letter-card">
+            Hey my beautiful girl ,<br><br>
+            Today might be my birthday, but having you in my life is the greatest gift I could ever ask for. Every smile you share with me, every late-night conversation, and every second with you makes my heart melt.<br><br>
+            Out of all the wishes in the world, there's only one thing I truly want today and for every birthday to come... <b>You</b>.<br><br>
+            So today, with all my heart, I want to ask you: Will you hold my hand, accept my love, and be mine forever? 
+        </div>
+
+        <div class="btn-group">
+            <button class="btn-yes" id="yesBtn" onclick="goToPage2('yes')">YES! A thousand times yes! </button>
+            <button class="btn-no" id="noBtn" onclick="handleNoClick()">Nope </button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: UNWRAP MY DEEP PROMISES TO YOU -->
+    <div class="container hidden" id="screen2">
+        <div class="cute-badge" id="statusTag">
+            <span class="sparkle-icon"></span> Forever Sealed In My Heart
+        </div>
+        <h1 id="page2Title">My Sacred Promises </h1>
+        <p style="color: #ffe0eb; font-size: 0.95rem; margin-bottom: 14px; font-weight: 600;">Tap each card to unwrap my deepest promises to you on my birthday!</p>
+
+        <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="promise-grid">
+            <div class="promise-card" id="card0" onclick="revealCard(0)">
+                 Tap to unwrap Promise #1 
+            </div>
+            <div class="promise-card" id="card1" onclick="revealCard(1)">
+                 Tap to unwrap Promise #2 
+            </div>
+            <div class="promise-card" id="card2" onclick="revealCard(2)">
+                 Tap to unwrap Promise #3 
+            </div>
+        </div>
+
+        <div class="final-banner hidden" id="finalBanner">
+             My Birthday Wish Came True: You & Me Forever! <br><br>
+            <button class="btn-wa" onclick="sendWhatsAppReply()">Send Me Your Answer On WhatsApp </button>
+        </div>
+    </div>
+
+    <script>
+        let noCount = 0;
+        let unwrappedCount = 0;
+        let userChoice = 'yes';
+        const targetPhone = "919326991310";
+
+        const noMessages = [
+            "Are you really breaking my heart on my birthday? ",
+            "Look into my eyes... you know you're mine! ",
+            "Fineee... but I'm still falling for you every day! "
+        ];
+
+        const romanticPromises = [
+            " Promise #1: I promise to love you unconditionally through every high and low, cherish every moment with you, and make you feel like the most adored person in the universe every single day.",
+            " Promise #2: I promise to always be your safe haven—to hold you when you're tired, listen to every word on your heart, and protect your precious smile forever.",
+            " Promise #3: I promise to choose you, today and every single day after, building a lifetime of sweet memories, deep love, and beautiful adventures together."
+        ];
+
+        const friendPromises = [
+            " Promise #1: I promise to always keep you close to my heart, share all my happiness with you, and be your #1 supporter 24/7.",
+            " Promise #2: I promise our bond will only grow stronger, filled with endless laughter, deep chats, and pure joy.",
+            " Promise #3: I promise to always be there whenever you need me, no matter what."
+        ];
+
+        let activePromises = [];
+
+        function playCuteSound(freq = 523.25) {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.3);
+            } catch (e) {}
+        }
+
+        function handleNoClick() {
+            const noBtn = document.getElementById('noBtn');
+            const yesBtn = document.getElementById('yesBtn');
+            playCuteSound(349.23);
+
+            if (noCount < 2) {
+                noBtn.style.transform = `translate(${Math.random() * 40 - 20}px, ${Math.random() * 16 - 8}px) scale(0.95)`;
+                noBtn.innerText = noMessages[noCount];
+                yesBtn.style.transform = `scale(${1 + (noCount + 1) * 0.08})`;
+                noCount++;
+            } else if (noCount === 2) {
+                noBtn.style.transform = "none";
+                noBtn.innerText = noMessages[noCount];
+                noBtn.style.background = "rgba(255, 182, 193, 0.4)";
+                noBtn.style.borderColor = "#ff85a2";
+                yesBtn.style.transform = "scale(1.18)";
+                noCount++;
+            } else {
+                goToPage2('friends');
+            }
+        }
+
+        function goToPage2(type) {
+            userChoice = type;
+            playCuteSound(659.25);
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+
+            if (type === 'friends') {
+                document.getElementById('statusTag').innerHTML = '<span class="sparkle-icon"></span> Always In My Heart';
+                document.getElementById('page2Title').innerText = "My Promises To You ";
+                activePromises = friendPromises;
+            } else {
+                document.getElementById('statusTag').innerHTML = '<span class="sparkle-icon"></span> Forever Sealed In My Heart';
+                document.getElementById('page2Title').innerText = "My Sacred Promises ";
+                activePromises = romanticPromises;
+            }
+
+            const emojis = ['', '', '', '', '', '', '', ''];
+            for (let i = 0; i < 25; i++) {
+                createFloatingEmoji(emojis[Math.floor(Math.random() * emojis.length)]);
+            }
+        }
+
+        function revealCard(index) {
+            const card = document.getElementById('card' + index);
+            if (!card.classList.contains('unwrapped')) {
+                playCuteSound(523.25 + index * 100);
+                card.innerText = activePromises[index];
+                card.classList.add('unwrapped');
+                unwrappedCount++;
+
+                const pct = (unwrappedCount / 3) * 100;
+                document.getElementById('progressBar').style.width = pct + '%';
+
+                if (unwrappedCount === 3) {
+                    setTimeout(() => {
+                        document.getElementById('finalBanner').classList.remove('hidden');
+                        playCuteSound(880);
+                        triggerConfetti();
+                    }, 400);
+                }
+            }
+        }
+
+        function sendWhatsAppReply() {
+            let msg = "";
+            if (userChoice === 'yes') {
+                msg = "YES! A thousand times yes!  You made my day! Happy Birthday! ";
+            } else {
+                msg = "Happy Birthday!  You are so special to me! ";
+            }
+            window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function triggerConfetti() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            }
+        }
+
+        function createFloatingEmoji(emojiChar) {
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.innerText = emojiChar;
+            emoji.style.left = Math.random() * 90 + 'vw';
+            emoji.style.animationDuration = (Math.random() * 3 + 3.5) + 's';
+            document.body.appendChild(emoji);
+        }
+    </script>
+</body>
+</html>
